@@ -59,13 +59,29 @@ body {
 }
 
 .planeta {
+    width: clamp(0.7rem, 1.5vw, 1rem);
+    aspect-ratio: 1;
     will-change: left, top;
 }
 
 .planeta-azul {
-    width: clamp(1.2rem, 2.2vw, 1.8rem);
-    aspect-ratio: 1;
     background: #35bdb0;
+}
+
+.planeta-vermelho {
+    background: #f05b61;
+}
+
+.planeta-laranja {
+    background: #f5a623;
+}
+
+.planeta-verde {
+    background: #79cf78;
+}
+
+.planeta-roxo {
+    background: #a77bec;
 }
 
 
