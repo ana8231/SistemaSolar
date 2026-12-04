@@ -1,23 +1,23 @@
-// Unidades usadas no modelo: distância em UA, tempo em anos e massas solares.
-// Com estas unidades, a constante gravitacional fica G = 4π².
+// Unidades usadas no modelo: distância em UA, tempo em anos e massas solares
+// Com estas unidades, a constante gravitacional fica G = 4π²
 const G = 4 * Math.PI * Math.PI;
 const massaTerrestreEmMassasSolares = 3.003e-6;
 
 const pagina = document.querySelector(".pagina-explorar");
 
-// Os raios dos planetas imaginários são definidos em raios terrestres.
-// O tamanho em píxeis é ampliado para continuar visível junto ao Sol.
+// Os raios dos planetas são definidos em raios terrestres
+// O tamanho em píxeis é ampliado para continuar visível junto ao Sol
 const planetaAzul = {
     elemento: document.querySelector("#planeta-azul"),
     guia: document.querySelector("#guia-orbita-azul"),
 
-    semiEixoMaior: 1.30, // a = 1,30 UA.
-    excentricidade: 0.05, // órbita quase circular.
-    anguloInicial: 0, // 0 radianos: começa à direita do Sol, no periélio.
-    raioEmTerras: 1.0, // raio físico imaginário, comparado com o da Terra.
+    semiEixoMaior: 1.30, // a = 1,30 UA
+    excentricidade: 0.05, // órbita quase circular
+    anguloInicial: 0, // 0 radianos: começa à direita do Sol, no periélio
+    raioEmTerras: 1.0, // raio físico imaginário, comparado com o da Terra
     massaEmTerras: 1.0,
     massa: 1.0 * massaTerrestreEmMassasSolares,
-    massaDoSol: 1, // M = 1 massa solar.
+    massaDoSol: 1, // M = 1 massa solar
 
     x: 0,
     y: 0,
@@ -87,37 +87,37 @@ const planetas = [
     planetaRoxo
 ];
 
-// A órbita dura cerca de a^(3/2) anos quando a estrela tem 1 massa solar.
-// A simulação avança 0,08 anos por segundo real para os movimentos serem visíveis.
+// A órbita dura cerca de a^(3/2) anos quando a estrela tem 1 massa solar
+// A simulação avança 0,08 anos por segundo real para os movimentos serem visíveis
 const anosSimuladosPorSegundo = 0.08;
 
 function prepararPlaneta(planeta) {
     const distanciaInicial = planeta.semiEixoMaior * (1 - planeta.excentricidade);
     /* Periélio: r = a(1 - e)
-       Para o azul: r = 1,30 × (1 - 0,05) = 1,235 UA.
-       Começa a 1,235 UA do Sol, no ponto mais próximo da sua elipse. */
+       Para o azul: r = 1,30 × (1 - 0,05) = 1,235 UA
+       Começa a 1,235 UA do Sol, no ponto mais próximo da sua elipse */
 
     planeta.x = distanciaInicial * Math.cos(planeta.anguloInicial);
     planeta.y = distanciaInicial * Math.sin(planeta.anguloInicial);
-    /* Seno e cosseno convertem a distância e o ângulo em coordenadas horizontal e vertical:
-       x = r cos(0) = 1,235 × 1 = 1,235 UA.
-       y = r sin(0) = 1,235 × 0 = 0 UA.
-       Portanto, começa à direita do Sol. */
+    /* Seno e cosseno convertem a distância e o ângulo em coordenadas horizontal e vertical
+       x = r cos(0) = 1,235 × 1 = 1,235 UA
+       y = r sin(0) = 1,235 × 0 = 0 UA
+       Portanto, começa à direita do Sol*/
 
     const velocidadeInicial = Math.sqrt(
         G * (planeta.massaDoSol + planeta.massa) * (1 + planeta.excentricidade) / distanciaInicial
     );
-    /* Velocidade no periélio: v = √[GM(1 + e) / r].
+    /* Velocidade no periélio: v = √[GM(1 + e) / r]
        v = √[(39,4784 × 1 × 1,05) / 1,235]
-       ≈ 5,7935 UA/ano.
-       Esta velocidade é perpendicular à linha que liga o planeta ao Sol. */
+       ≈ 5,7935 UA/ano
+       Esta velocidade é perpendicular à linha que liga o planeta ao Sol */
 
     planeta.velocidadeX = -velocidadeInicial * Math.sin(planeta.anguloInicial);
     planeta.velocidadeY = velocidadeInicial * Math.cos(planeta.anguloInicial);
-    /* Com o ângulo inicial igual a 0:
-       vx = -5,7935 × sin(0) = 0 UA/ano.
-       vy =  5,7935 × cos(0) = 5,7935 UA/ano.
-       Assim, o planeta começa a mover-se para cima no desenho. */
+    /* Com o ângulo inicial igual a 0
+       vx = -5,7935 × sin(0) = 0 UA/ano
+       vy =  5,7935 × cos(0) = 5,7935 UA/ano
+       Assim, o planeta começa a mover-se para cima no desenho */
 }
 
 function calcularAceleracao(planeta) {
@@ -125,13 +125,13 @@ function calcularAceleracao(planeta) {
     const distancia = Math.sqrt(distanciaAoQuadrado);
     const fatorGravitacional = -G * planeta.massaDoSol / (distancia * distancia * distancia);
     // Nesta etapa, cada planeta sente a gravidade da estrela, que fica fixa;
-    // ainda não calculo a atração gravitacional entre os próprios planetas.
-    /* A aceleração indica como a velocidade do planeta muda devido à gravidade. */
+    // ainda não calculo a atração gravitacional entre os próprios planetas
+    /* A aceleração indica como a velocidade do planeta muda devido à gravidade */
 
     planeta.aceleracaoX = fatorGravitacional * planeta.x;
     planeta.aceleracaoY = fatorGravitacional * planeta.y;
-    /* Soma também a atração de todos os outros planetas.
-       Para cada um, dx e dy apontam do planeta atual para o outro planeta. */
+    /* Soma também a atração de todos os outros planetas
+       Para cada um, dx e dy apontam do planeta atual para o outro planeta */
     for (const outroPlaneta of planetas) {
         if (outroPlaneta === planeta) {
             continue;
@@ -148,18 +148,18 @@ function calcularAceleracao(planeta) {
         planeta.aceleracaoX += puxaoDoOutroPlaneta * distanciaX;
         planeta.aceleracaoY += puxaoDoOutroPlaneta * distanciaY;
     }
-    /* A massa do planeta vizinho aparece em G·m/r³.
-       Assim, planetas mais massivos exercem uma atração maior. */
-    /* A gravidade dá a = -GM(x, y) / r³.
+    /* A massa do planeta vizinho aparece em G·m/r³
+       Assim, planetas mais massivos exercem uma atração maior */
+    /* A gravidade dá a = -GM(x, y) / r³
        No início do planeta azul, r = 1,235 UA e (x, y) = (1,235, 0):
-       fator = -(39,4784 × 1) / 1,235³ ≈ -20,9584 ano⁻².
-       ax = -191,8318 × 0,5904 ≈ -113,2575 UA/ano² (aceleração para a esquerda).
-       ay = -20,9584 × 0 = 0 UA/ano².
-       O sinal negativo aponta a aceleração para o Sol. */
+       fator = -(39,4784 × 1) / 1,235³ ≈ -20,9584 ano⁻²
+       ax = -191,8318 × 0,5904 ≈ -113,2575 UA/ano² (aceleração para a esquerda)
+       ay = -20,9584 × 0 = 0 UA/ano²
+       O sinal negativo aponta a aceleração para o Sol */
 }
 
 function moverPlanetas(deltaTempo) {
-    // Recalcula todas as interações a partir das posições atuais antes do passo.
+    // Recalcula todas as interações a partir das posições atuais antes do passo
     for (const planeta of planetas) {
         calcularAceleracao(planeta);
     }
@@ -170,16 +170,16 @@ function moverPlanetas(deltaTempo) {
         planeta.velocidadeX += planeta.aceleracaoX * deltaTempo;
         planeta.velocidadeY += planeta.aceleracaoY * deltaTempo;
         /* Euler-Cromer semi-implícito — primeiro atualiza a velocidade:
-           v nova = v atual + a atual × Δt.
-           No início do planeta azul, ax ≈ -25,8837 UA/ano² e ay = 0.
-           A aceleração da posição atual altera a velocidade durante este passo. */
+           v nova = v atual + a atual × Δt
+           No início do planeta azul, ax ≈ -25,8837 UA/ano² e ay = 0
+           A aceleração da posição atual altera a velocidade durante este passo */
 
         planeta.x += planeta.velocidadeX * deltaTempo;
         planeta.y += planeta.velocidadeY * deltaTempo;
-        /* Depois usa a velocidade nova para atualizar a posição:
-           x nova = x atual + vx nova × Δt.
-           y nova = y atual + vy nova × Δt.
-           É semi-implícito porque a posição usa a velocidade já atualizada. */
+        /* Depois usa a velocidade nova para atualizar a posição
+           x nova = x atual + vx nova × Δt
+           y nova = y atual + vy nova × Δt
+           É semi-implícito porque a posição usa a velocidade já atualizada */
 
     }
 }
@@ -191,9 +191,9 @@ function desenharPlanetas() {
 
     for (const planeta of planetas) {
         const distanciaMaxima = planeta.semiEixoMaior * (1 + planeta.excentricidade);
-        /* Afélio: r = a(1 + e).
-           No planeta roxo: 2,65 × (1 + 0,035) = 2,74275 UA.
-           O código procura o maior afélio para ajustar o desenho à página. */
+        /* Afélio: r = a(1 + e)
+           No planeta roxo: 2,65 × (1 + 0,035) = 2,74275 UA
+           O código procura o maior afélio para ajustar o desenho à página */
         if (distanciaMaxima > distanciaMaisLonga) {
             distanciaMaisLonga = distanciaMaxima;
         }
@@ -207,13 +207,13 @@ function desenharPlanetas() {
         const raioMaior = planeta.semiEixoMaior * escala;
         const raioMenor = raioMaior * Math.sqrt(1 - planeta.excentricidade ** 2);
         /* Semi-eixo menor: b = a√(1 - e²)
-           No planeta azul: b = 1,30√(1 - 0,05²) ≈ 1,2984 UA.
-           A escala converte estes comprimentos de UA para píxeis. */
+           No planeta azul: b = 1,30√(1 - 0,05²) ≈ 1,2984 UA
+           A escala converte estes comprimentos de UA para píxeis */
 
         const deslocamentoDoCentro = planeta.semiEixoMaior * planeta.excentricidade * escala;
-        /* O Sol fica num foco, não no centro da elipse:
-           No planeta azul: a·e = 1,30 × 0,05 = 0,065 UA entre o foco e o centro.
-           Multiplica-se pela escala para obter o deslocamento em píxeis. */
+        /* O Sol fica num foco, não no centro da elipse
+           No planeta azul: a·e = 1,30 × 0,05 = 0,065 UA entre o foco e o centro
+           Multiplica-se pela escala para obter o deslocamento em píxeis */
 
         planeta.guia.style.width = `${raioMaior * 2}px`;
         planeta.guia.style.height = `${raioMenor * 2}px`;
@@ -224,10 +224,10 @@ function desenharPlanetas() {
         planeta.elemento.style.left = `${centroX + planeta.x * escala}px`;
         planeta.elemento.style.top = `${centroY - planeta.y * escala}px`;
         planeta.elemento.style.width = `${Math.max(10, planeta.raioEmTerras * 14)}px`;
-        /* Converte a posição atual de UA para píxeis.
-           No ecrã, y é invertido: valores matemáticos positivos ficam para cima.
-           O tamanho visual usa o raio imaginário em raios terrestres × 14 px;
-           este aumento mantém planetas distintos e visíveis no ecrã. */
+        /* Converte a posição atual de UA para píxeis
+           No ecrã, y é invertido: valores matemáticos positivos ficam para cima
+           O tamanho visual usa o raio imaginário em raios terrestres × 14 px
+           este aumento mantém planetas distintos e visíveis no ecrã */
     }
 }
 
@@ -241,8 +241,8 @@ function animar(instanteAtual) {
     const segundosReais = Math.min((instanteAtual - instanteAnterior) / 1000, 0.05);
     instanteAnterior = instanteAtual;
     const deltaTempo = segundosReais * anosSimuladosPorSegundo;
-    /* Converte o intervalo real entre imagens para tempo da simulação.
-       O intervalo real é limitado a 0,05 s; depois × 0,08 anos/s. */
+    /* Converte o intervalo real entre imagens para tempo da simulação
+       O intervalo real é limitado a 0,05 s; depois × 0,08 anos/s */
 
     moverPlanetas(deltaTempo);
     desenharPlanetas();
