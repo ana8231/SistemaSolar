@@ -87,8 +87,6 @@ const planetaEstilhado = {
     guia: document.querySelector("#guia-orbita-azul"),
 
     nome: "Estilhado",
-    tipo: "Rochoso fragmentado",
-    descricao: "O centro explodiu e restaram ilhas de superfície fragmentada.",
     semiEixoMaior: 1.05, // segunda órbita, em UA
     excentricidade: 0.05,
     anguloInicial: 0, // 0 radianos: começa à direita do Sol, no periélio
@@ -108,9 +106,6 @@ const planetaEstilhado = {
 const planetaIris = {
     elemento: document.querySelector("#planeta-vermelho"),
     guia: document.querySelector("#guia-orbita-vermelho"),
-    nome: "Iris",
-    tipo: "Rochoso",
-    descricao: "Planeta rochoso coberto por rachaduras coloridas.",
     semiEixoMaior: 0.70,
     excentricidade: 0.02,
     anguloInicial: 1.1,
@@ -124,9 +119,6 @@ const planetaIris = {
 const planetaMiral = {
     elemento: document.querySelector("#planeta-laranja"),
     guia: document.querySelector("#guia-orbita-laranja"),
-    nome: "Miral",
-    tipo: "Oceânico",
-    descricao: "Mundo oceânico com ilhas em forma de espiral.",
     semiEixoMaior: 1.50,
     excentricidade: 0.12,
     anguloInicial: 2.3,
@@ -140,9 +132,6 @@ const planetaMiral = {
 const planetaNimbo = {
     elemento: document.querySelector("#planeta-verde"),
     guia: document.querySelector("#guia-orbita-verde"),
-    nome: "Nimbo",
-    tipo: "Gasoso",
-    descricao: "Planeta gasoso coberto por várias nuvens.",
     semiEixoMaior: 2.05,
     excentricidade: 0.04,
     anguloInicial: 3.6,
@@ -156,9 +145,6 @@ const planetaNimbo = {
 const planetaAro = {
     elemento: document.querySelector("#planeta-roxo"),
     guia: document.querySelector("#guia-orbita-roxo"),
-    nome: "Aro",
-    tipo: "Rodeado por luas",
-    descricao: "Planeta rodeado por um anel.",
     semiEixoMaior: 2.55,
     excentricidade: 0.035,
     anguloInicial: 5.0,
@@ -172,9 +158,6 @@ const planetaAro = {
 const planetaErebo = {
     elemento: document.querySelector("#planeta-rosa"),
     guia: document.querySelector("#guia-orbita-rosa"),
-    nome: "Érebo",
-    tipo: "Órbita muito alongada",
-    descricao: "Planeta de órbita muito alongada, que só se torna visível quando passa perto do Sol.",
     semiEixoMaior: 3.60,
     excentricidade: 0.72,
     anguloInicial: 0.8,
