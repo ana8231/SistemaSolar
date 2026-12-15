@@ -8,14 +8,12 @@ const cameraSistema = document.querySelector("#camera-sistema");
 const campoEstrelado = document.querySelector("#campo-estrelado");
 const contextoEstrelado = campoEstrelado.getContext("2d");
 const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const painelInformacoes = document.querySelector("#painel-informacoes");
-const botaoFecharInformacoes = document.querySelector("#fechar-informacoes");
 
 let estrelas = [];
 let larguraDoCampo = 0;
 let alturaDoCampo = 0;
 let planetaEmZoom = null;
-let temporizadorFechoPainel = null;
+let temporizadorRetornoCamera = null;
 let temporizadorZoom = null;
 let orbitaPausadaParaZoom = false;
 
@@ -368,24 +366,21 @@ function animar(instanteAtual) {
     requestAnimationFrame(animar);
 }
 
-function abrirPainelAro() {
-    window.clearTimeout(temporizadorFechoPainel);
+function abrirZoomAro() {
+    window.clearTimeout(temporizadorRetornoCamera);
     window.clearTimeout(temporizadorZoom);
     planetaEmZoom = planetaAro;
     orbitaPausadaParaZoom = true;
     planetaAro.elemento.setAttribute("aria-expanded", "true");
     cameraSistema.classList.add("camera-ampliar");
-    pagina.classList.add("modo-zoom");
-    painelInformacoes.hidden = false;
     desenharPlanetas();
-    requestAnimationFrame(() => painelInformacoes.classList.add("visivel"));
     temporizadorZoom = window.setTimeout(() => {
         cameraSistema.classList.remove("camera-ampliar");
         orbitaPausadaParaZoom = false;
     }, 900);
 }
 
-function fecharPainelAro() {
+function fecharZoomAro() {
     if (planetaEmZoom !== planetaAro) {
         return;
     }
@@ -395,14 +390,11 @@ function fecharPainelAro() {
     orbitaPausadaParaZoom = false;
     planetaAro.elemento.setAttribute("aria-expanded", "false");
     cameraSistema.classList.add("camera-ampliar");
-    pagina.classList.remove("modo-zoom");
-    painelInformacoes.classList.remove("visivel");
     desenharPlanetas();
 
-    window.clearTimeout(temporizadorFechoPainel);
-    temporizadorFechoPainel = window.setTimeout(() => {
+    window.clearTimeout(temporizadorRetornoCamera);
+    temporizadorRetornoCamera = window.setTimeout(() => {
         if (planetaEmZoom === null) {
-            painelInformacoes.hidden = true;
             cameraSistema.classList.remove("camera-ampliar");
         }
     }, 900);
@@ -410,15 +402,10 @@ function fecharPainelAro() {
 
 planetaAro.elemento.addEventListener("click", () => {
     if (planetaEmZoom === planetaAro) {
-        fecharPainelAro();
+        fecharZoomAro();
     } else {
-        abrirPainelAro();
+        abrirZoomAro();
     }
-});
-
-botaoFecharInformacoes.addEventListener("click", () => {
-    fecharPainelAro();
-    planetaAro.elemento.focus();
 });
 
 for (const planeta of planetas) {
